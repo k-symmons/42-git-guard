@@ -1,0 +1,40 @@
+repos:
+  - repo: local
+    hooks:
+      # --- pre-commit: 自動整形 ---
+      - id: c-formatter-42
+        name: c_formatter_42
+        entry: c_formatter_42
+        language: system
+        files: \.[ch]$
+        stages: [pre-commit]
+
+      - id: ruff-format
+        name: ruff format (PEP 8 / 79 chars)
+        entry: ruff format --line-length 79
+        language: system
+        types: [python]
+        stages: [pre-commit]
+
+      # --- pre-push: 厳格チェック ---
+      - id: norminette
+        name: Norminette
+        entry: norminette
+        language: system
+        files: \.[ch]$
+        stages: [pre-push]
+
+      - id: ruff-check
+        name: ruff check (flake8 + annotations)
+        entry: ruff check --select E,W,F,ANN --ignore ANN401 --line-length 79
+        language: system
+        types: [python]
+        stages: [pre-push]
+
+      - id: ty-check
+        name: ty check (strict)
+        entry: ty check --error-on-warning
+        language: system
+        types: [python]
+        pass_filenames: false
+        stages: [pre-push]

@@ -17,7 +17,7 @@
 |---|---|---|---|
 | `git commit` | C (`.c`, `.h`) | `c_formatter_42` | ステージ済みファイルの自動整形 |
 | `git commit` | Python (`.py`) | `ruff format` | ステージ済みファイルの自動整形（PEP 8 / 79文字） |
-| `git push` | C (`.c`, `.h`) | `norminette` | リポジトリ全体の Norm 違反チェック |
+| `git push` | C (`.c`, `.h`) | `norminette` | プッシュ対象ファイルの Norm 違反チェック |
 | `git push` | Python (`.py`) | `ruff check` | `flake8` 準拠（`E,W,F`, 79文字）＋型注釈の必須チェック（`ANN`） |
 | `git push` | Python (`.py`) | `ty check` | `--error-on-warning` による厳格な型チェック |
 
